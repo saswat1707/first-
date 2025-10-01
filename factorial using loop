@@ -1,0 +1,28 @@
+#include<stdio.h>
+int main()
+{
+    int n, i;
+    unsigned long long fact;
+    char choice;
+
+    do {
+        fact = 1; // Initialize factorial to 1 for each new calculation
+        printf("Enter a positive integer: ");
+        scanf("%d", &n);
+
+        if (n < 0) {
+            printf("Factorial is not defined for negative numbers.\n");
+        } else {
+            for(i = 1; i <= n; ++i) {
+                fact *= i; // Calculate factorial
+            }
+            printf("Factorial of %d = %llu\n", n, fact);
+        }
+
+        printf("Do you want to calculate another factorial? (y/n): ");
+        scanf(" %c", &choice); // Notice the space before %c to consume any leftover newline
+
+    } while (choice == 'y' || choice == 'Y');
+
+    return 0;
+}
